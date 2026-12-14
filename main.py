@@ -1,7 +1,5 @@
-from fastapi import FastAPI 
+from database import Base ,engine
+from models.user import User
+from models.product import Product
 
-app = FastAPI()
-
-@app.get("/")
-def home():
-    return {"message": "API is running"}
+Base.metadata.create_all(bind=engine)
